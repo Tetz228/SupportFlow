@@ -41,12 +41,12 @@ SupportFlow — учебное B2B web-приложение для приёма 
 
 ## Технологии
 
-- C# 14;
-- .NET 10;
-- ASP.NET Core 10;
+- C# 15;
+- .NET 11;
+- ASP.NET Core 11;
 - PostgreSQL 18;
-- Entity Framework Core 10;
-- Npgsql 10;
+- Entity Framework Core 11;
+- Npgsql 11;
 - Docker Compose;
 - GitHub Actions;
 - xUnit;
@@ -83,7 +83,7 @@ SupportFlow/
 
 ## Требования
 
-- .NET SDK 10;
+- .NET SDK 11.0.101 или совместимый SDK семейства 11.0 согласно `global.json`;
 - Docker Desktop с Docker Compose;
 - Git.
 
@@ -171,6 +171,8 @@ http://localhost:5185/openapi/v1.json
 
 Документ формируется встроенным генератором ASP.NET Core из маршрутов, типов запросов и ответов, а также metadata endpoint’ов. В `Production` этот endpoint не регистрируется. Готовый запрос для просмотра документа добавлен в `src/SupportFlow.Api/SupportFlow.Api.http`.
 
+Используется OpenAPI 3.2 — версия спецификации по умолчанию в ASP.NET Core 11. Это версия формата документа; `v1` в его адресе является именем документа, а прикладные маршруты остаются без версии. Подробнее: [генерация OpenAPI в ASP.NET Core](https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-11.0).
+
 ### Problem Details
 
 API использует Problem Details как общий машиночитаемый формат ошибок. Если routing или endpoint возвращает ошибочный HTTP-статус без тела, Status Code Pages формирует ответ `application/problem+json` через стандартный `IProblemDetailsService`. Exception Handler Middleware преобразует необработанные исключения в безопасный ответ `500` того же формата без stack trace и внутренних сведений.
@@ -251,4 +253,4 @@ PostgreSQL-зависимые тесты входят в общую xUnit-кол
 - принято решение отложить явное версионирование API до появления несовместимых контрактов;
 - добавлена автоматическая проверка сборки и тестов в GitHub Actions.
 
-Этап общего HTTP-контура API завершён: подключены OpenAPI, единый формат Problem Details, безопасная обработка неожиданных исключений, соглашения именования и стратегия обратной совместимости. Перед началом чтения и изменения организаций требования и технические решения этапа 4 будут обсуждены отдельно.
+Этап общего HTTP-контура API завершён: подключены OpenAPI, единый формат Problem Details, безопасная обработка неожиданных исключений, соглашения именования и стратегия обратной совместимости. Сейчас проверяется обновление платформы до .NET 11. Следующий согласованный сценарий — получение организации через `GET /api/organizations/{organizationId}`; его реализация ещё не начата. Актуальная точка продолжения и результаты проверок указаны в [roadmap](docs/product/roadmap.md).
