@@ -29,7 +29,7 @@ public sealed class OpenApiEndpointTests(SupportFlowApiFactory applicationFactor
         var openApiVersion = root.GetProperty("openapi").GetString();
 
         Assert.NotNull(openApiVersion);
-        Assert.StartsWith("3.1.", openApiVersion);
+        Assert.StartsWith("3.2.", openApiVersion);
 
         var operation = root
             .GetProperty("paths")
